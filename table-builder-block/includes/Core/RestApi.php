@@ -106,7 +106,7 @@ class RestApi {
 			return new \WP_REST_Response(
 				array(
 					'status'  => 'error',
-					'message' => 'No plugins specified.',
+					'message' => __( 'No plugins specified.', 'table-builder-block' ),
 				),
 				400
 			);
@@ -168,7 +168,7 @@ class RestApi {
 			return new \WP_REST_Response(
 				array(
 					'status'  => 'error',
-					'message' => 'No plugins specified.',
+					'message' => __( 'No plugins specified.', 'table-builder-block' ),
 				),
 				400
 			);
@@ -204,7 +204,7 @@ class RestApi {
 			if ( ! $plugin_file ) {
 				$failed[] = array(
 					'slug'  => $slug,
-					'error' => 'Plugin not found',
+					'error' => __( 'Plugin not found.', 'table-builder-block' ),
 				);
 				continue;
 			}
@@ -255,7 +255,7 @@ class RestApi {
 			return new \WP_REST_Response(
 				array(
 					'status'  => 'error',
-					'message' => 'No plugins specified.',
+					'message' => __( 'No plugins specified.', 'table-builder-block' ),
 				),
 				400
 			);
@@ -279,7 +279,7 @@ class RestApi {
 			if ( strpos( $slug, '-pro' ) !== false ) {
 				$failed[] = array(
 					'slug'  => $slug,
-					'error' => 'Pro plugins must be purchased manually',
+					'error' => __( 'Pro plugins must be purchased manually.', 'table-builder-block' ),
 				);
 				continue;
 			}
@@ -332,7 +332,7 @@ class RestApi {
 			} elseif ( false === $result ) {
 				$failed[] = array(
 					'slug'  => $slug,
-					'error' => 'Installation failed',
+					'error' => __( 'Installation failed.', 'table-builder-block' ),
 				);
 			}
 		}

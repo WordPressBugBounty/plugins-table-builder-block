@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TableKit 2.4.2\n"
+"Project-Id-Version: TableKit 2.4.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-builder-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T09:50:06+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:30:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: table-builder-block\n"
@@ -101,94 +101,77 @@ msgid_plural "Tables in: %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: Singular label for the "Table" post type.
-#: includes/Config/CPT/TableCPT.php:202
-#, php-format
-msgid "Add New %s"
+#: includes/Config/CPT/TableCPT.php:83
+msgid "Table Builder block"
 msgstr ""
 
-#. translators: %s: Singular label for the "Table" post type.
-#: includes/Config/CPT/TableCPT.php:202
-#: includes/Config/CPT/TableCPT.php:204
+#: includes/Config/CPT/TableCPT.php:84
+msgid "Data Table block"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:85
+msgid "Post Table block"
+msgstr ""
+
 #: includes/Config/CPT/TableCPT.php:206
 #: includes/Config/CPT/TableCPT.php:208
-#: includes/Config/CPT/TableCPT.php:222
-#: includes/Config/CPT/TableCPT.php:224
+msgid "Tables"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:207
+#: includes/Config/CPT/TableCPT.php:209
 #: src/blocks/table-builder/components/TableMenu.js:107
 #: src/blocks/table-builder/edit.js:179
 msgid "Table"
 msgstr ""
 
-#. translators: %s: Singular label for the "Table" post type.
-#: includes/Config/CPT/TableCPT.php:204
-#, php-format
-msgid "New %s"
-msgstr ""
-
-#. translators: %s: Singular label for the "Table" post type.
-#: includes/Config/CPT/TableCPT.php:206
-#, php-format
-msgid "Edit %s"
-msgstr ""
-
-#. translators: %s: Singular label for the "Table" post type.
-#: includes/Config/CPT/TableCPT.php:208
-#, php-format
-msgid "View %s"
-msgstr ""
-
-#. translators: %s: Plural label for the "Tables" post type.
 #: includes/Config/CPT/TableCPT.php:210
-#, php-format
-msgid "All %s"
-msgstr ""
-
-#. translators: %s: Plural label for the "Tables" post type.
-#. translators: %s: Lowercase plural label for the "Tables" post type.
-#: includes/Config/CPT/TableCPT.php:210
-#: includes/Config/CPT/TableCPT.php:212
-#: includes/Config/CPT/TableCPT.php:214
-#: includes/Config/CPT/TableCPT.php:216
-#: includes/Config/CPT/TableCPT.php:218
-#: includes/Config/CPT/TableCPT.php:221
-#: includes/Config/CPT/TableCPT.php:223
-msgid "Tables"
-msgstr ""
-
-#. translators: %s: Plural label for the "Tables" post type.
-#: includes/Config/CPT/TableCPT.php:212
-#, php-format
-msgid "Search %s"
-msgstr ""
-
-#. translators: %s: Lowercase plural label for the "Tables" post type.
-#: includes/Config/CPT/TableCPT.php:214
-#, php-format
-msgid "Filter %s list"
-msgstr ""
-
-#. translators: %s: Plural label for the "Tables" post type.
-#: includes/Config/CPT/TableCPT.php:216
-#, php-format
-msgid "%s list navigation"
-msgstr ""
-
-#. translators: %s: Plural label for the "Tables" post type.
-#: includes/Config/CPT/TableCPT.php:218
-#, php-format
-msgid "%s list"
-msgstr ""
-
-#: includes/Config/CPT/TableCPT.php:225
 msgid "Add New"
 msgstr ""
 
-#: includes/Config/CPT/TableCPT.php:232
+#: includes/Config/CPT/TableCPT.php:211
+msgid "Add New Table"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:212
+msgid "New Table"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:213
+msgid "Edit Table"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:214
+msgid "View Table"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:215
+#: includes/Config/CPT/TableCPTAdmin.php:337
+msgid "All Tables"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:216
+msgid "Search Tables"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:217
 msgid "No tables found."
 msgstr ""
 
-#: includes/Config/CPT/TableCPT.php:233
+#: includes/Config/CPT/TableCPT.php:218
 msgid "No tables found in Trash."
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:219
+msgid "Filter tables list"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:220
+msgid "Tables list navigation"
+msgstr ""
+
+#: includes/Config/CPT/TableCPT.php:221
+msgid "Tables list"
 msgstr ""
 
 #: includes/Config/CPT/TableCPTAdmin.php:60
@@ -246,12 +229,26 @@ msgctxt "verb"
 msgid "Trash"
 msgstr ""
 
-#: includes/Config/CPT/TableCPTAdmin.php:337
-msgid "All Tables"
-msgstr ""
-
 #: includes/Config/CPT/TableCPTAdmin.php:343
 msgid "No table blocks found"
+msgstr ""
+
+#: includes/Core/RestApi.php:109
+#: includes/Core/RestApi.php:171
+#: includes/Core/RestApi.php:258
+msgid "No plugins specified."
+msgstr ""
+
+#: includes/Core/RestApi.php:207
+msgid "Plugin not found."
+msgstr ""
+
+#: includes/Core/RestApi.php:282
+msgid "Pro plugins must be purchased manually."
+msgstr ""
+
+#: includes/Core/RestApi.php:335
+msgid "Installation failed."
 msgstr ""
 
 #: includes/Libs/UtilityPackages.php:107
@@ -762,7 +759,8 @@ msgstr ""
 msgid "Check back soon for updates!"
 msgstr ""
 
-#: src/admin/dashboard/components/Drawer.js:64
+#. translators: %s: plugin version number.
+#: src/admin/dashboard/components/Drawer.js:66
 #, js-format
 msgid "Version: %s"
 msgstr ""
@@ -801,10 +799,11 @@ msgid "Get Premium Features"
 msgstr ""
 
 #: src/admin/dashboard/Dashboard.js:79
-msgid "Loading..."
+msgid "Loading…"
 msgstr ""
 
 #: src/admin/dashboard/pages/Features.js:7
+#: src/gkit-components/components/icon-picker/index.js:63
 #: src/global/template-library/hook/useCategoryQuery.js:42
 #: src/table-builder-components/components/placeholder/components/TableTemplatePicker.js:50
 msgid "All"
@@ -844,7 +843,7 @@ msgid "I no longer need the plugin"
 msgstr ""
 
 #: src/admin/deactivation-popup/DeactivationModal.js:18
-msgid "Tell us more..."
+msgid "Tell us more…"
 msgstr ""
 
 #: src/admin/deactivation-popup/DeactivationModal.js:23
@@ -888,7 +887,7 @@ msgid "Other"
 msgstr ""
 
 #: src/admin/deactivation-popup/DeactivationModal.js:55
-msgid "Please tell us why..."
+msgid "Please tell us why…"
 msgstr ""
 
 #: src/admin/deactivation-popup/DeactivationModal.js:153
@@ -946,6 +945,7 @@ msgstr ""
 #: src/blocks/table-builder-row/settings.js:16
 #: src/blocks/table-builder/settings.js:63
 #: src/gkit-components/components/suspense/index.js:14
+#: src/gkit-components/components/typography/index.js:229
 msgid "Style"
 msgstr ""
 
@@ -965,6 +965,7 @@ msgstr ""
 
 #: src/blocks/table-builder-item/settings.js:46
 #: src/blocks/table-builder/settings.js:178
+#: src/gkit-components/components/swiper/dot.js:154
 #: src/table-builder-components/controls/caption/CaptionStyle.js:15
 #: src/table-builder-components/controls/cell/CellStyle.js:23
 #: src/table-builder-components/controls/common/CommonStyle.js:23
@@ -975,6 +976,7 @@ msgstr ""
 #: src/blocks/table-builder-item/settings.js:51
 #: src/blocks/table-builder-item/settings.js:79
 #: src/blocks/table-builder/settings.js:179
+#: src/gkit-components/components/swiper/dot.js:159
 #: src/table-builder-components/controls/caption/CaptionStyle.js:16
 #: src/table-builder-components/controls/cell/CellStyle.js:24
 #: src/table-builder-components/controls/common/CommonStyle.js:24
@@ -985,6 +987,7 @@ msgstr ""
 
 #: src/blocks/table-builder-item/settings.js:56
 #: src/blocks/table-builder/settings.js:180
+#: src/gkit-components/components/swiper/dot.js:164
 #: src/table-builder-components/controls/caption/CaptionStyle.js:17
 #: src/table-builder-components/controls/cell/CellStyle.js:25
 #: src/table-builder-components/controls/common/CommonStyle.js:25
@@ -1057,6 +1060,9 @@ msgstr ""
 #: src/gkit-components/components/blend-mode/index.js:14
 #: src/gkit-components/components/swiper/arrow.js:321
 #: src/gkit-components/components/swiper/dot.js:216
+#: src/gkit-components/components/typography/index.js:201
+#: src/gkit-components/components/typography/index.js:233
+#: src/gkit-components/components/typography/index.js:257
 #: src/table-builder-components/controls/common/CommonStyle.js:58
 msgid "Normal"
 msgstr ""
@@ -1263,7 +1269,8 @@ msgid "Typography"
 msgstr ""
 
 #: src/blocks/table-builder/settings.js:201
-#: src/gkit-components/components/background/index.js:192
+#: src/gkit-components/components/background-overlay/index.js:214
+#: src/gkit-components/components/background/index.js:191
 #: src/gkit-components/components/blend-mode/index.js:70
 #: src/gkit-components/components/color/index.js:17
 #: src/gkit-components/components/swiper/arrow.js:333
@@ -1281,6 +1288,10 @@ msgstr ""
 
 #: src/gkit-components/components/advanced-url/index.js:128
 msgid "URL"
+msgstr ""
+
+#: src/gkit-components/components/advanced-url/index.js:165
+msgid "No Title"
 msgstr ""
 
 #: src/gkit-components/components/advanced-url/index.js:180
@@ -1303,169 +1314,186 @@ msgstr ""
 msgid "Motion Effects"
 msgstr ""
 
+#: src/gkit-components/components/animation/index.js:64
+msgid "Animation Speed"
+msgstr ""
+
+#: src/gkit-components/components/animation/index.js:76
+msgid "Animation Delay"
+msgstr ""
+
+#: src/gkit-components/components/background-overlay/index.js:186
+#: src/gkit-components/components/background/index.js:143
+msgid "Background Type"
+msgstr ""
+
 #: src/gkit-components/components/background-overlay/index.js:197
-#: src/gkit-components/components/background/index.js:154
+#: src/gkit-components/components/background/index.js:153
 msgid "Classic"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:204
 #: src/gkit-components/components/background-overlay/index.js:383
-#: src/gkit-components/components/background/index.js:163
-#: src/gkit-components/components/background/index.js:203
+#: src/gkit-components/components/background/index.js:162
+#: src/gkit-components/components/background/index.js:202
 msgid "Gradient"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:220
-#: src/gkit-components/components/background/index.js:172
-#: src/gkit-components/components/background/index.js:215
+#: src/gkit-components/components/background/index.js:171
+#: src/gkit-components/components/background/index.js:214
 msgid "Image"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:230
-#: src/gkit-components/components/background/index.js:226
+#: src/gkit-components/components/background/index.js:225
 #: src/gkit-components/components/media/index.js:128
 msgid "Image Size"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:240
-#: src/gkit-components/components/background/index.js:237
+#: src/gkit-components/components/background/index.js:236
 msgid "Position"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:243
-#: src/gkit-components/components/background/index.js:240
+#: src/gkit-components/components/background/index.js:239
 #: src/gkit-components/components/border-control/index.js:49
 #: src/gkit-components/components/font-family/index.js:50
 #: src/gkit-components/components/typography/font-weights.js:4
+#: src/gkit-components/components/typography/index.js:77
+#: src/gkit-components/helper/control-options.js:19
 msgid "Default"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:244
-#: src/gkit-components/components/background/index.js:241
+#: src/gkit-components/components/background/index.js:240
 msgid "Center Center"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:245
-#: src/gkit-components/components/background/index.js:242
+#: src/gkit-components/components/background/index.js:241
 msgid "Center Left"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:246
-#: src/gkit-components/components/background/index.js:243
+#: src/gkit-components/components/background/index.js:242
 msgid "Center Right"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:247
-#: src/gkit-components/components/background/index.js:244
+#: src/gkit-components/components/background/index.js:243
 msgid "Top Center"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:248
-#: src/gkit-components/components/background/index.js:245
+#: src/gkit-components/components/background/index.js:244
 msgid "Top Left"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:249
-#: src/gkit-components/components/background/index.js:246
+#: src/gkit-components/components/background/index.js:245
 msgid "Top Right"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:250
-#: src/gkit-components/components/background/index.js:247
+#: src/gkit-components/components/background/index.js:246
 msgid "Bottom Center"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:251
-#: src/gkit-components/components/background/index.js:248
+#: src/gkit-components/components/background/index.js:247
 msgid "Bottom Left"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:252
-#: src/gkit-components/components/background/index.js:249
+#: src/gkit-components/components/background/index.js:248
 msgid "Bottom Right"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:253
 #: src/gkit-components/components/background-overlay/index.js:348
-#: src/gkit-components/components/background/index.js:250
-#: src/gkit-components/components/background/index.js:347
+#: src/gkit-components/components/background/index.js:249
+#: src/gkit-components/components/background/index.js:346
 #: src/gkit-components/components/border-control/index.js:50
 #: src/gkit-components/components/box-shadow/index.js:179
+#: src/gkit-components/helper/control-options.js:53
 msgid "Custom"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:265
-#: src/gkit-components/components/background/index.js:262
+#: src/gkit-components/components/background/index.js:261
 msgid "Position X"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:278
-#: src/gkit-components/components/background/index.js:276
+#: src/gkit-components/components/background/index.js:275
 msgid "Position Y"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:293
-#: src/gkit-components/components/background/index.js:292
+#: src/gkit-components/components/background/index.js:291
 msgid "Attachment"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:296
-#: src/gkit-components/components/background/index.js:295
+#: src/gkit-components/components/background/index.js:294
 msgid "Scroll"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:300
-#: src/gkit-components/components/background/index.js:299
+#: src/gkit-components/components/background/index.js:298
 msgid "Fixed"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:309
-#: src/gkit-components/components/background/index.js:308
+#: src/gkit-components/components/background/index.js:307
 msgid "Repeat"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:312
-#: src/gkit-components/components/background/index.js:311
+#: src/gkit-components/components/background/index.js:310
 msgid "Yes"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:316
-#: src/gkit-components/components/background/index.js:315
+#: src/gkit-components/components/background/index.js:314
 msgid "X"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:320
-#: src/gkit-components/components/background/index.js:319
+#: src/gkit-components/components/background/index.js:318
 msgid "Y"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:324
-#: src/gkit-components/components/background/index.js:323
+#: src/gkit-components/components/background/index.js:322
 msgid "No"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:333
-#: src/gkit-components/components/background/index.js:332
+#: src/gkit-components/components/background/index.js:331
 msgid "Display Size"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:336
-#: src/gkit-components/components/background/index.js:335
+#: src/gkit-components/components/background/index.js:334
 msgid "Cover"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:340
-#: src/gkit-components/components/background/index.js:339
+#: src/gkit-components/components/background/index.js:338
 msgid "Contain"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:344
-#: src/gkit-components/components/background/index.js:343
+#: src/gkit-components/components/background/index.js:342
+#: src/gkit-components/helper/control-options.js:21
 msgid "Auto"
 msgstr ""
 
 #: src/gkit-components/components/background-overlay/index.js:360
-#: src/gkit-components/components/background/index.js:359
+#: src/gkit-components/components/background/index.js:358
 msgid "Custom Size"
 msgstr ""
 
@@ -1480,24 +1508,24 @@ msgstr ""
 msgid "CSS Filters"
 msgstr ""
 
-#: src/gkit-components/components/background/index.js:181
-#: src/gkit-components/components/background/index.js:392
+#: src/gkit-components/components/background/index.js:180
+#: src/gkit-components/components/background/index.js:391
 msgid "Video"
 msgstr ""
 
-#: src/gkit-components/components/background/index.js:376
+#: src/gkit-components/components/background/index.js:375
 msgid "Scrolling Effects"
 msgstr ""
 
-#: src/gkit-components/components/background/index.js:377
+#: src/gkit-components/components/background/index.js:376
 msgid "Add exclusive Scrolling Effects for Background Image with Gutenkit Pro."
 msgstr ""
 
-#: src/gkit-components/components/background/index.js:403
+#: src/gkit-components/components/background/index.js:402
 msgid "Video Scroller"
 msgstr ""
 
-#: src/gkit-components/components/background/index.js:404
+#: src/gkit-components/components/background/index.js:403
 msgid "Add exclusive Video Scroller for Background Video with Gutenkit Pro."
 msgstr ""
 
@@ -1567,6 +1595,14 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+#: src/gkit-components/components/box-shadow/index.js:63
+#: src/gkit-components/components/swiper/arrow.js:350
+#: src/gkit-components/components/swiper/arrow.js:375
+#: src/table-builder-components/controls/common/CommonStyle.js:123
+#: src/table-builder-components/controls/header/HeaderStyle.js:61
+msgid "Box Shadow"
+msgstr ""
+
 #: src/gkit-components/components/box-shadow/index.js:195
 msgid "Preset"
 msgstr ""
@@ -1610,6 +1646,11 @@ msgstr ""
 
 #: src/gkit-components/components/box-shadow/shadow-presets.js:56
 msgid "Presets"
+msgstr ""
+
+#: src/gkit-components/components/container-placeholder/index.js:20
+#: src/onboard/components/Pagination.js:76
+msgid "Skip"
 msgstr ""
 
 #: src/gkit-components/components/container-placeholder/index.js:29
@@ -1695,49 +1736,77 @@ msgstr ""
 msgid "Inherit"
 msgstr ""
 
+#: src/gkit-components/components/font-family/index.js:58
+msgid "Unknown Font"
+msgstr ""
+
 #: src/gkit-components/components/font-family/index.js:201
 #: src/gkit-components/components/typography/index.js:72
 msgid "Font Family"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:223
+#: src/gkit-components/components/icon-picker/index.js:67
+msgid "Font Awesome Solid"
+msgstr ""
+
+#: src/gkit-components/components/icon-picker/index.js:71
+msgid "Font Awesome Brand"
+msgstr ""
+
+#: src/gkit-components/components/icon-picker/index.js:75
+msgid "Font Awesome Regular"
+msgstr ""
+
+#: src/gkit-components/components/icon-picker/index.js:257
+msgid "Icon Picker"
+msgstr ""
+
+#: src/gkit-components/components/icon-picker/index.js:273
 msgid "Icon Library"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:235
-#: src/gkit-components/components/icon-picker/index.js:256
+#: src/gkit-components/components/icon-picker/index.js:285
+#: src/gkit-components/components/icon-picker/index.js:306
 msgid "Upload SVG"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:240
+#: src/gkit-components/components/icon-picker/index.js:290
 msgid "Enable SVG File Upload"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:241
+#: src/gkit-components/components/icon-picker/index.js:291
 msgid "Before you enable SVG file upload, be aware that such files include a security vulnerability."
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:241
+#: src/gkit-components/components/icon-picker/index.js:291
 msgid "Reload"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:241
+#: src/gkit-components/components/icon-picker/index.js:291
 msgid "the editor once after clicking the \"Enable\" button to finish the process"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:243
+#: src/gkit-components/components/icon-picker/index.js:293
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:430
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:446
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:459
 msgid "Cancel"
 msgstr ""
 
-#: src/gkit-components/components/icon-picker/index.js:244
+#: src/gkit-components/components/icon-picker/index.js:294
 msgid "Enable"
+msgstr ""
+
+#: src/gkit-components/components/icon-picker/index.js:360
+msgid "Insert"
 msgstr ""
 
 #: src/gkit-components/components/icon-picker/modal-content.js:32
 msgid "Search Icon"
+msgstr ""
+
+#: src/gkit-components/components/image-choose/index.js:53
+msgid "Choose Image"
 msgstr ""
 
 #: src/gkit-components/components/link-with-parent/index.js:13
@@ -1751,6 +1820,10 @@ msgstr ""
 
 #: src/gkit-components/components/media/index.js:116
 msgid "Upload"
+msgstr ""
+
+#: src/gkit-components/components/popover/index.js:32
+msgid "Popover"
 msgstr ""
 
 #: src/gkit-components/components/pro-switcher-notice/notice-popup.js:25
@@ -1788,12 +1861,24 @@ msgstr ""
 msgid "Gkit Range Unit"
 msgstr ""
 
+#: src/gkit-components/components/repeater/index.js:140
+msgid "Clone Item"
+msgstr ""
+
+#: src/gkit-components/components/repeater/index.js:147
+msgid "Delete Item"
+msgstr ""
+
 #: src/gkit-components/components/repeater/index.js:162
 msgid "Add Item"
 msgstr ""
 
 #: src/gkit-components/components/responsive/index.js:38
 msgid "Select a device"
+msgstr ""
+
+#: src/gkit-components/components/select/index.js:41
+msgid "Select…"
 msgstr ""
 
 #: src/gkit-components/components/swiper/arrow.js:76
@@ -1826,13 +1911,6 @@ msgstr ""
 
 #: src/gkit-components/components/swiper/arrow.js:300
 msgid "Arrow position"
-msgstr ""
-
-#: src/gkit-components/components/swiper/arrow.js:350
-#: src/gkit-components/components/swiper/arrow.js:375
-#: src/table-builder-components/controls/common/CommonStyle.js:123
-#: src/table-builder-components/controls/header/HeaderStyle.js:61
-msgid "Box Shadow"
 msgstr ""
 
 #: src/gkit-components/components/swiper/arrow.js:370
@@ -1904,6 +1982,102 @@ msgstr ""
 msgid "Text Stroke"
 msgstr ""
 
+#: src/gkit-components/components/typography/index.js:85
+msgid "Weight"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:102
+msgid "Size"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:128
+msgid "Line Height"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:154
+msgid "Letter Spacing"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:177
+msgid "Word Spacing"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:197
+msgid "Transform"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:206
+msgid "Capitalize"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:211
+msgid "Uppercase"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:216
+msgid "Lowercase"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:238
+msgid "Italic"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:243
+msgid "Oblique"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:253
+msgid "Decoration"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:262
+msgid "Underline"
+msgstr ""
+
+#: src/gkit-components/components/typography/index.js:267
+msgid "Strikethrough"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:4
+msgid "Blue 20"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:5
+msgid "Blue 40"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:6
+msgid "Red 40"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:7
+msgid "Red 70"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:20
+msgid "Hidden"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:52
+msgid "None"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:54
+msgid "Mountains"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:55
+msgid "Clouds"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:56
+msgid "Drops"
+msgstr ""
+
+#: src/gkit-components/helper/control-options.js:57
+msgid "ZigZag"
+msgstr ""
+
 #: src/gkit-components/helper/get-breakpoint-label.js:16
 msgid "Desktop"
 msgstr ""
@@ -1945,11 +2119,11 @@ msgid "Try adjusting your search or filter to find what you're looking for."
 msgstr ""
 
 #: src/global/template-library/components/library/PlaceholderHeader.js:89
-msgid "Search Patterns..."
+msgid "Search Patterns…"
 msgstr ""
 
 #: src/global/template-library/components/library/PlaceholderHeader.js:99
-msgid "Syncing..."
+msgid "Syncing…"
 msgstr ""
 
 #: src/global/template-library/components/library/PlaceholderHeader.js:99
@@ -1973,13 +2147,13 @@ msgstr ""
 msgid "Clear search to use category filters"
 msgstr ""
 
-#: src/global/template-library/components/pattern/Filter.js:41
-msgid "Filter by"
-msgstr ""
-
-#: src/global/template-library/components/pattern/Filter.js:41
-msgid "items"
-msgstr ""
+#. translators: 1: pattern category name, 2: number of patterns in it.
+#: src/global/template-library/components/pattern/Filter.js:43
+#, js-format
+msgid "Filter by %1$s (%2$d item)"
+msgid_plural "Filter by %1$s (%2$d items)"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:206
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:296
@@ -2029,11 +2203,11 @@ msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:405
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:450
-msgid "Activating & Importing..."
+msgid "Activating & Importing…"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:407
-msgid "Installing & Importing..."
+msgid "Installing & Importing…"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:410
@@ -2053,7 +2227,7 @@ msgid "Install & Import"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:420
-msgid "Checking..."
+msgid "Checking…"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:450
@@ -2069,7 +2243,7 @@ msgid "Get Pro Plugin"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:472
-msgid "Checking plugin status..."
+msgid "Checking plugin status…"
 msgstr ""
 
 #: src/global/template-library/components/pattern/MissingPluginsModal.js:476
@@ -2187,10 +2361,6 @@ msgstr ""
 msgid "WordPress integration with popular social platforms to show social proof."
 msgstr ""
 
-#: src/onboard/components/Pagination.js:76
-msgid "Skip"
-msgstr ""
-
 #: src/onboard/components/Pagination.js:83
 msgid "Agree & Continue"
 msgstr ""
@@ -2250,24 +2420,26 @@ msgstr ""
 msgid "Setup Configurations"
 msgstr ""
 
-#: src/onboard/pages/Finalize.js:72
-#: src/onboard/pages/Finalize.js:84
-msgid " Activated"
+#. translators: %s: plugin name.
+#: src/onboard/pages/Finalize.js:73
+#: src/onboard/pages/Finalize.js:86
+#, js-format
+msgid "%s Activated"
 msgstr ""
 
-#: src/onboard/pages/Finalize.js:134
+#: src/onboard/pages/Finalize.js:136
 msgid "Great! You're All Set!"
 msgstr ""
 
-#: src/onboard/pages/Finalize.js:139
+#: src/onboard/pages/Finalize.js:141
 msgid "Here's an overview of everything that is setup."
 msgstr ""
 
-#: src/onboard/pages/Finalize.js:140
+#: src/onboard/pages/Finalize.js:142
 msgid "Setting up your selected plugins and configurations. This may take a few moments."
 msgstr ""
 
-#: src/onboard/pages/Finalize.js:170
+#: src/onboard/pages/Finalize.js:172
 msgid "Go to WP Dashboard"
 msgstr ""
 

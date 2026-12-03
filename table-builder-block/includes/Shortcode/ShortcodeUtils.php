@@ -101,6 +101,16 @@ class ShortcodeUtils {
 			return;
 		}
 
+		// In the block editor these same files are already loaded through
+		// "enqueue_block_assets" (Blocks::enqueue_block_assets(): handles
+		// gkit-components / table-builder-block-global), which is the hook that
+		// also puts them inside the editor iframe. Enqueueing them again from
+		// "enqueue_block_editor_assets" would load them twice and trigger WP's
+		// "was added to the iframe incorrectly" warning.
+		if ( doing_action( 'enqueue_block_editor_assets' ) ) {
+			return;
+		}
+
 		wp_enqueue_style(
 			'table-builder-global',
 			TABLE_BUILDER_BLOCK_PLUGIN_URL . 'build/tablebuilder/global.css',

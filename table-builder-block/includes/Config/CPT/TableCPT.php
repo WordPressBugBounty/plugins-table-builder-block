@@ -40,12 +40,6 @@ class TableCPT {
 		'tablebuilder/post-table',
 	);
 
-	private const BLOCK_LABELS = array(
-		'tablebuilder/table-builder' => 'Table Builder block',
-		'tablebuilder/data-table'    => 'Data Table block',
-		'tablebuilder/post-table'    => 'Post Table block',
-	);
-
 	/**
 	 * Scans post content for inline table blocks.
 	 *
@@ -84,7 +78,14 @@ class TableCPT {
 	 * @return string The block's display label, or the block name if unknown.
 	 */
 	public static function get_block_label( string $block_name ): string {
-		return self::BLOCK_LABELS[ $block_name ] ?? $block_name;
+		// Built at call time (not a class constant) so the labels can be translated.
+		$labels = array(
+			'tablebuilder/table-builder' => __( 'Table Builder block', 'table-builder-block' ),
+			'tablebuilder/data-table'    => __( 'Data Table block', 'table-builder-block' ),
+			'tablebuilder/post-table'    => __( 'Post Table block', 'table-builder-block' ),
+		);
+
+		return $labels[ $block_name ] ?? $block_name;
 	}
 
 	/**
@@ -190,50 +191,34 @@ class TableCPT {
 	 * Builds the post type labels array.
 	 *
 	 * Strings are hardcoded (rather than built from self::CPT_CONFIG) because
-	 * __()/sprintf(__()) require literal string and text-domain arguments to
-	 * be picked up by WordPress.org's translation string extraction tooling.
+	 * __() requires literal string and text-domain arguments to be picked up by
+	 * WordPress.org's translation string extraction tooling. Each label is a
+	 * complete sentence (no sprintf( 'Add New %s', 'Table' ) composition) so
+	 * translators can adjust grammar, gender and capitalisation per language,
+	 * the same way core registers its own post types.
 	 * The values below must stay in sync with self::CPT_CONFIG['singular'],
 	 * ['plural'], and ['menu_name'].
 	 *
 	 * @return array Post type labels, keyed per register_post_type()'s "labels" arg.
 	 */
 	private function build_labels(): array {
-		/* translators: %s: Singular label for the "Table" post type. */
-		$add_new_item = sprintf( __( 'Add New %s', 'table-builder-block' ), __( 'Table', 'table-builder-block' ) );
-		/* translators: %s: Singular label for the "Table" post type. */
-		$new_item = sprintf( __( 'New %s', 'table-builder-block' ), __( 'Table', 'table-builder-block' ) );
-		/* translators: %s: Singular label for the "Table" post type. */
-		$edit_item = sprintf( __( 'Edit %s', 'table-builder-block' ), __( 'Table', 'table-builder-block' ) );
-		/* translators: %s: Singular label for the "Table" post type. */
-		$view_item = sprintf( __( 'View %s', 'table-builder-block' ), __( 'Table', 'table-builder-block' ) );
-		/* translators: %s: Plural label for the "Tables" post type. */
-		$all_items = sprintf( __( 'All %s', 'table-builder-block' ), __( 'Tables', 'table-builder-block' ) );
-		/* translators: %s: Plural label for the "Tables" post type. */
-		$search_items = sprintf( __( 'Search %s', 'table-builder-block' ), __( 'Tables', 'table-builder-block' ) );
-		/* translators: %s: Lowercase plural label for the "Tables" post type. */
-		$filter_items_list = sprintf( __( 'Filter %s list', 'table-builder-block' ), strtolower( __( 'Tables', 'table-builder-block' ) ) );
-		/* translators: %s: Plural label for the "Tables" post type. */
-		$items_list_navigation = sprintf( __( '%s list navigation', 'table-builder-block' ), __( 'Tables', 'table-builder-block' ) );
-		/* translators: %s: Plural label for the "Tables" post type. */
-		$items_list = sprintf( __( '%s list', 'table-builder-block' ), __( 'Tables', 'table-builder-block' ) );
-
 		return array(
 			'name'                  => __( 'Tables', 'table-builder-block' ),
 			'singular_name'         => __( 'Table', 'table-builder-block' ),
 			'menu_name'             => __( 'Tables', 'table-builder-block' ),
 			'name_admin_bar'        => __( 'Table', 'table-builder-block' ),
 			'add_new'               => __( 'Add New', 'table-builder-block' ),
-			'add_new_item'          => $add_new_item,
-			'new_item'              => $new_item,
-			'edit_item'             => $edit_item,
-			'view_item'             => $view_item,
-			'all_items'             => $all_items,
-			'search_items'          => $search_items,
+			'add_new_item'          => __( 'Add New Table', 'table-builder-block' ),
+			'new_item'              => __( 'New Table', 'table-builder-block' ),
+			'edit_item'             => __( 'Edit Table', 'table-builder-block' ),
+			'view_item'             => __( 'View Table', 'table-builder-block' ),
+			'all_items'             => __( 'All Tables', 'table-builder-block' ),
+			'search_items'          => __( 'Search Tables', 'table-builder-block' ),
 			'not_found'             => __( 'No tables found.', 'table-builder-block' ),
 			'not_found_in_trash'    => __( 'No tables found in Trash.', 'table-builder-block' ),
-			'filter_items_list'     => $filter_items_list,
-			'items_list_navigation' => $items_list_navigation,
-			'items_list'            => $items_list,
+			'filter_items_list'     => __( 'Filter tables list', 'table-builder-block' ),
+			'items_list_navigation' => __( 'Tables list navigation', 'table-builder-block' ),
+			'items_list'            => __( 'Tables list', 'table-builder-block' ),
 		);
 	}
 }

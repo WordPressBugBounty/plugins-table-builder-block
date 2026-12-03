@@ -165,6 +165,14 @@ class ChangelogData {
 	 */
 	private function format_date( string $date ): string {
 		$timestamp = strtotime( $date );
-		return $timestamp ? gmdate( 'F j, Y', $timestamp ) : $date;
+		if ( ! $timestamp ) {
+			return $date;
+		}
+
+		// wp_date() localizes month names (gmdate() is always English). UTC keeps
+		// the same calendar day gmdate() produced.
+		$formatted = wp_date( 'F j, Y', $timestamp, new \DateTimeZone( 'UTC' ) );
+
+		return $formatted ? $formatted : gmdate( 'F j, Y', $timestamp );
 	}
 }
