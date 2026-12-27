@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: TableKit 2.4.3\n"
+"Project-Id-Version: TableKit 2.4.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-builder-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T04:30:09+00:00\n"
+"POT-Creation-Date: 2026-12-27T06:03:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: table-builder-block\n"
@@ -69,11 +69,11 @@ msgstr ""
 msgid "Settings list has been fetched successfully."
 msgstr ""
 
-#: includes/Admin/Api/SettingsData.php:132
+#: includes/Admin/Api/SettingsData.php:139
 msgid "Settings list has been updated successfully."
 msgstr ""
 
-#: includes/Admin/Api/SettingsData.php:137
+#: includes/Admin/Api/SettingsData.php:144
 msgid "Something went wrong."
 msgstr ""
 
@@ -233,173 +233,173 @@ msgstr ""
 msgid "No table blocks found"
 msgstr ""
 
-#: includes/Core/RestApi.php:109
-#: includes/Core/RestApi.php:171
-#: includes/Core/RestApi.php:258
+#: includes/Core/RestApi.php:133
+#: includes/Core/RestApi.php:192
+#: includes/Core/RestApi.php:279
 msgid "No plugins specified."
 msgstr ""
 
-#: includes/Core/RestApi.php:207
+#: includes/Core/RestApi.php:228
 msgid "Plugin not found."
 msgstr ""
 
-#: includes/Core/RestApi.php:282
+#: includes/Core/RestApi.php:303
 msgid "Pro plugins must be purchased manually."
 msgstr ""
 
-#: includes/Core/RestApi.php:335
+#: includes/Core/RestApi.php:356
 msgid "Installation failed."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:107
+#: includes/Libs/UtilityPackages.php:109
 msgid "Our Plugins"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:110
+#: includes/Libs/UtilityPackages.php:112
 msgid "Take Your WordPress Website To Next Level!"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:113
+#: includes/Libs/UtilityPackages.php:115
 msgid "Our diverse range of plugins has every solution for WordPress, Gutenberg, Elementor, and WooCommerce."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:119
+#: includes/Libs/UtilityPackages.php:121
 msgid "ElementsKit"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:122
+#: includes/Libs/UtilityPackages.php:124
 msgid "All-in-one Elementor addon trusted by 1 Million+ users, makes your website builder process easier with ultimate freedom."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:126
+#: includes/Libs/UtilityPackages.php:128
 msgid "GutenKit"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:129
+#: includes/Libs/UtilityPackages.php:131
 msgid "Page Builder Blocks, Patterns, and Templates for Gutenberg Block Editor."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:133
+#: includes/Libs/UtilityPackages.php:135
 msgid "PopupKit"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:136
+#: includes/Libs/UtilityPackages.php:138
 msgid "Create stunning popups with ease using our drag-and-drop builder, pre-designed templates, and advanced targeting options."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:140
+#: includes/Libs/UtilityPackages.php:142
 msgid "GetGenie AI"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:143
+#: includes/Libs/UtilityPackages.php:145
 msgid "Your personal AI assistant for content and SEO. Write content that ranks on Google with NLP keywords and SERP analysis data."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:147
+#: includes/Libs/UtilityPackages.php:149
 msgid "ShopEngine"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:150
+#: includes/Libs/UtilityPackages.php:152
 msgid "Complete WooCommerce solution for Elementor to fully customize any pages including cart, checkout, shop page, and so on."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:154
+#: includes/Libs/UtilityPackages.php:156
 msgid "MetForm"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:157
+#: includes/Libs/UtilityPackages.php:159
 msgid "Drag & drop form builder for Elementor to create contact forms, multi-step forms, and more - smoother, faster, and better!"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:161
+#: includes/Libs/UtilityPackages.php:163
 msgid "EmailKit"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:164
+#: includes/Libs/UtilityPackages.php:166
 msgid "Advanced email customizer for WooCommerce and WordPress. Build, customize, and send emails from WordPress to boost your sales!"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:168
+#: includes/Libs/UtilityPackages.php:170
 msgid "WP Social"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:171
+#: includes/Libs/UtilityPackages.php:173
 msgid "Add social share, login, and engagement counter - unified solution for all social media with tons of different styles for your website."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:175
+#: includes/Libs/UtilityPackages.php:177
 msgid "WP Ultimate Review"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:178
+#: includes/Libs/UtilityPackages.php:180
 msgid "Collect and showcase reviews on your website to build brand credibility and social proof with the easiest solution."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:182
+#: includes/Libs/UtilityPackages.php:184
 msgid "FundEngine"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:185
+#: includes/Libs/UtilityPackages.php:187
 msgid "Create fundraising, crowdfunding, and donation websites with PayPal and Stripe payment gateway integration."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:189
+#: includes/Libs/UtilityPackages.php:191
 msgid "Blocks for ShopEngine"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:192
+#: includes/Libs/UtilityPackages.php:194
 msgid "All in one WooCommerce solution for Gutenberg! Build your WooCommerce pages in a block editor with full customization."
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:196
+#: includes/Libs/UtilityPackages.php:198
 msgid "Genie Image"
 msgstr ""
 
-#: includes/Libs/UtilityPackages.php:199
+#: includes/Libs/UtilityPackages.php:201
 msgid "AI-powered text-to-image generator for WordPress with OpenAI's DALL-E 2 technology to generate high-quality images in one click."
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Emailkit/Emailkit.php:185
-#: scoped/deps/wpmet/utility-package/src/Plugins/Plugins.php:303
+#: scoped/packages/wpmet/utility-package/src/Emailkit/Emailkit.php:185
+#: scoped/packages/wpmet/utility-package/src/Plugins/Plugins.php:303
 #: src/onboard/pages/PowerUp.js:19
 msgid "Activated"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Emailkit/Emailkit.php:188
-#: scoped/deps/wpmet/utility-package/src/Plugins/Plugins.php:306
+#: scoped/packages/wpmet/utility-package/src/Emailkit/Emailkit.php:188
+#: scoped/packages/wpmet/utility-package/src/Plugins/Plugins.php:306
 msgid "Activate Now"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Emailkit/Emailkit.php:193
-#: scoped/deps/wpmet/utility-package/src/Plugins/Plugins.php:311
+#: scoped/packages/wpmet/utility-package/src/Emailkit/Emailkit.php:193
+#: scoped/packages/wpmet/utility-package/src/Plugins/Plugins.php:311
 msgid "Install Now"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Plugins/Plugins.php:367
+#: scoped/packages/wpmet/utility-package/src/Plugins/Plugins.php:367
 msgid "Activate"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Plugins/Plugins.php:373
+#: scoped/packages/wpmet/utility-package/src/Plugins/Plugins.php:373
 msgid "Read Docs"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Stories/Stories.php:200
+#: scoped/packages/wpmet/utility-package/src/Stories/Stories.php:200
 msgid "Stories"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Stories/Stories.php:201
+#: scoped/packages/wpmet/utility-package/src/Stories/Stories.php:201
 msgid "Wpmet Stories"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Stories/Stories.php:233
+#: scoped/packages/wpmet/utility-package/src/Stories/Stories.php:233
 msgid "Need Help?"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Stories/Stories.php:233
+#: scoped/packages/wpmet/utility-package/src/Stories/Stories.php:233
 msgid "Blog"
 msgstr ""
 
-#: scoped/deps/wpmet/utility-package/src/Stories/Stories.php:233
+#: scoped/packages/wpmet/utility-package/src/Stories/Stories.php:233
 msgid "Facebook Community"
 msgstr ""
 
@@ -451,295 +451,442 @@ msgstr ""
 msgid "Our support team is 24x7 available to assist you with a precise solution."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:38
+#: src/admin/dashboard/assets/js/welcome.js:39
 msgid "Custom Table Builder"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:39
+#: src/admin/dashboard/assets/js/welcome.js:40
 msgid "Build fully customizable tables with advanced configuration options and intuitive controls."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:41
-#: src/admin/dashboard/assets/js/welcome.js:62
-#: src/admin/dashboard/assets/js/welcome.js:92
-#: src/admin/dashboard/assets/js/welcome.js:102
-#: src/admin/dashboard/assets/js/welcome.js:112
-#: src/admin/dashboard/assets/js/welcome.js:122
-#: src/admin/dashboard/assets/js/welcome.js:132
-#: src/admin/dashboard/assets/js/welcome.js:142
-#: src/admin/dashboard/assets/js/welcome.js:152
-#: src/admin/dashboard/assets/js/welcome.js:262
+#: src/admin/dashboard/assets/js/welcome.js:42
+#: src/admin/dashboard/assets/js/welcome.js:65
+#: src/admin/dashboard/assets/js/welcome.js:96
+#: src/admin/dashboard/assets/js/welcome.js:106
+#: src/admin/dashboard/assets/js/welcome.js:116
+#: src/admin/dashboard/assets/js/welcome.js:127
+#: src/admin/dashboard/assets/js/welcome.js:138
+#: src/admin/dashboard/assets/js/welcome.js:149
+#: src/admin/dashboard/assets/js/welcome.js:160
+#: src/admin/dashboard/assets/js/welcome.js:276
+#: src/admin/dashboard/assets/js/welcome.js:337
+#: src/admin/dashboard/assets/js/welcome.js:344
+#: src/admin/dashboard/assets/js/welcome.js:372
+#: src/admin/dashboard/assets/js/welcome.js:393
+#: src/admin/dashboard/assets/js/welcome.js:400
+#: src/admin/dashboard/assets/js/welcome.js:414
+#: src/admin/dashboard/assets/js/welcome.js:435
+#: src/admin/dashboard/assets/js/welcome.js:442
 msgid "Core"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:48
+#: src/admin/dashboard/assets/js/welcome.js:50
 msgid "Block Editor Integration"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:49
+#: src/admin/dashboard/assets/js/welcome.js:51
 msgid "Seamlessly integrate with Gutenberg and third-party block plugins for enhanced functionality."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:52
-#: src/admin/dashboard/assets/js/welcome.js:172
-#: src/admin/dashboard/assets/js/welcome.js:252
+#: src/admin/dashboard/assets/js/welcome.js:54
+#: src/admin/dashboard/assets/js/welcome.js:182
+#: src/admin/dashboard/assets/js/welcome.js:265
+#: src/admin/dashboard/assets/js/welcome.js:330
+#: src/admin/dashboard/assets/js/welcome.js:379
+#: src/admin/dashboard/assets/js/welcome.js:386
+#: src/admin/dashboard/assets/js/welcome.js:421
+#: src/admin/dashboard/assets/js/welcome.js:428
 msgid "Integration"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:58
+#: src/admin/dashboard/assets/js/welcome.js:61
 msgid "Rich Media Content"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:59
+#: src/admin/dashboard/assets/js/welcome.js:62
 msgid "Embed images, videos, buttons, and multimedia content directly within table cells."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:68
+#: src/admin/dashboard/assets/js/welcome.js:71
 msgid "Individual Cell Styling"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:69
+#: src/admin/dashboard/assets/js/welcome.js:72
 msgid "Apply unique styles to each cell with granular control over appearance and formatting."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:72
-#: src/admin/dashboard/assets/js/welcome.js:82
-#: src/admin/dashboard/assets/js/welcome.js:162
-#: src/admin/dashboard/assets/js/welcome.js:272
-#: src/admin/dashboard/assets/js/welcome.js:282
+#: src/admin/dashboard/assets/js/welcome.js:75
+#: src/admin/dashboard/assets/js/welcome.js:86
+#: src/admin/dashboard/assets/js/welcome.js:171
+#: src/admin/dashboard/assets/js/welcome.js:287
+#: src/admin/dashboard/assets/js/welcome.js:298
+#: src/admin/dashboard/assets/js/welcome.js:407
 msgid "Styling"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:78
+#: src/admin/dashboard/assets/js/welcome.js:82
 msgid "Row & Column Styling"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:79
+#: src/admin/dashboard/assets/js/welcome.js:83
 msgid "Customize entire rows and columns with consistent styling and design patterns."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:88
+#: src/admin/dashboard/assets/js/welcome.js:92
 msgid "Table Caption & Labels"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:89
+#: src/admin/dashboard/assets/js/welcome.js:93
 msgid "Add descriptive captions and labels to enhance table accessibility and context."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:98
+#: src/admin/dashboard/assets/js/welcome.js:102
 msgid "Advanced Sorting Options"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:99
+#: src/admin/dashboard/assets/js/welcome.js:103
 msgid "Sort table data across multiple columns with customizable sorting algorithms and criteria."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:108
+#: src/admin/dashboard/assets/js/welcome.js:112
 msgid "Smart Pagination"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:109
+#: src/admin/dashboard/assets/js/welcome.js:113
 msgid "Efficiently manage large datasets with customizable pagination controls and navigation."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:118
+#: src/admin/dashboard/assets/js/welcome.js:123
 msgid "Rows Per Page Control"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:119
+#: src/admin/dashboard/assets/js/welcome.js:124
 msgid "Let users customize their viewing experience by adjusting the number of rows displayed per page."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:128
+#: src/admin/dashboard/assets/js/welcome.js:134
 msgid "Instant Search & Filter"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:129
+#: src/admin/dashboard/assets/js/welcome.js:135
 msgid "Enable real-time content filtering with powerful search functionality across all table data."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:138
+#: src/admin/dashboard/assets/js/welcome.js:145
 msgid "Results Counter Display"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:139
+#: src/admin/dashboard/assets/js/welcome.js:146
 msgid "Display total record counts and result statistics to provide users with data insights."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:148
+#: src/admin/dashboard/assets/js/welcome.js:156
 msgid "Column Visibility Toggle"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:149
+#: src/admin/dashboard/assets/js/welcome.js:157
 msgid "Empower users to show or hide specific columns based on their viewing preferences."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:158
+#: src/admin/dashboard/assets/js/welcome.js:167
 msgid "Conditional Row Styling"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:159
+#: src/admin/dashboard/assets/js/welcome.js:168
 msgid "Apply dynamic styling to rows based on data conditions, rules, and custom logic."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:168
+#: src/admin/dashboard/assets/js/welcome.js:178
 msgid "Multi-Source Data Integration"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:169
+#: src/admin/dashboard/assets/js/welcome.js:179
 msgid "Import and sync data from Google Sheets, CSV files, JSON, REST APIs, and external databases."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:178
+#: src/admin/dashboard/assets/js/welcome.js:188
 msgid "Real-Time Data Sync"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:179
+#: src/admin/dashboard/assets/js/welcome.js:189
 msgid "Keep your tables up-to-date with automatic synchronization and live data streaming."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:182
 #: src/admin/dashboard/assets/js/welcome.js:192
-#: src/admin/dashboard/assets/js/welcome.js:202
-#: src/admin/dashboard/assets/js/welcome.js:212
-#: src/admin/dashboard/assets/js/welcome.js:222
-#: src/admin/dashboard/assets/js/welcome.js:232
-#: src/admin/dashboard/assets/js/welcome.js:242
-#: src/admin/dashboard/assets/js/welcome.js:292
+#: src/admin/dashboard/assets/js/welcome.js:203
+#: src/admin/dashboard/assets/js/welcome.js:213
+#: src/admin/dashboard/assets/js/welcome.js:223
+#: src/admin/dashboard/assets/js/welcome.js:234
+#: src/admin/dashboard/assets/js/welcome.js:244
+#: src/admin/dashboard/assets/js/welcome.js:254
+#: src/admin/dashboard/assets/js/welcome.js:309
+#: src/admin/dashboard/assets/js/welcome.js:351
+#: src/admin/dashboard/assets/js/welcome.js:358
+#: src/admin/dashboard/assets/js/welcome.js:365
 #: src/blocks/table-builder/settings.js:67
 #: src/gkit-components/components/suspense/index.js:15
 msgid "Advanced"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:188
+#: src/admin/dashboard/assets/js/welcome.js:199
 msgid "Performance Caching"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:189
+#: src/admin/dashboard/assets/js/welcome.js:200
 msgid "Optimize loading times and enhance user experience with intelligent data caching mechanisms."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:198
+#: src/admin/dashboard/assets/js/welcome.js:209
 msgid "Multi-Format Export"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:199
+#: src/admin/dashboard/assets/js/welcome.js:210
 msgid "Export your tables to PDF, CSV, Excel, and other formats, or print them directly with one click."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:208
+#: src/admin/dashboard/assets/js/welcome.js:219
 msgid "Custom Control Panel"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:209
+#: src/admin/dashboard/assets/js/welcome.js:220
 msgid "Design and configure control buttons, toolbars, and interface elements to match your workflow."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:218
+#: src/admin/dashboard/assets/js/welcome.js:230
 msgid "Complete Customization Suite"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:219
+#: src/admin/dashboard/assets/js/welcome.js:231
 msgid "Take full control over every aspect of your tables with comprehensive customization options."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:228
+#: src/admin/dashboard/assets/js/welcome.js:240
 msgid "JSON Path Navigator"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:229
+#: src/admin/dashboard/assets/js/welcome.js:241
 msgid "Navigate and render complex nested JSON data structures with precision path selection."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:238
+#: src/admin/dashboard/assets/js/welcome.js:250
 msgid "Cell Merge & Split"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:239
-msgid "Create sophisticated table layouts by merging or splitting cells to suit your design needs."
+#: src/admin/dashboard/assets/js/welcome.js:251
+msgid "Select cells right on the table, preview the merge, combine content, and undo in one click."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:248
+#: src/admin/dashboard/assets/js/welcome.js:261
 msgid "REST API Integration"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:249
+#: src/admin/dashboard/assets/js/welcome.js:262
 msgid "Connect to external services and fetch dynamic data through RESTful API endpoints."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:258
+#: src/admin/dashboard/assets/js/welcome.js:272
 msgid "Sticky Headers & Columns"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:259
+#: src/admin/dashboard/assets/js/welcome.js:273
 msgid "Improve table navigation by keeping headers and specific columns fixed while scrolling."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:268
+#: src/admin/dashboard/assets/js/welcome.js:283
 msgid "Smart Conditional Formatting"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:269
+#: src/admin/dashboard/assets/js/welcome.js:284
 msgid "Automatically apply visual styles based on cell values, formulas, and business rules."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:278
+#: src/admin/dashboard/assets/js/welcome.js:294
 msgid "Advanced Column Styling"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:279
+#: src/admin/dashboard/assets/js/welcome.js:295
 msgid "Apply sophisticated styling presets and custom designs to individual columns effortlessly."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:288
+#: src/admin/dashboard/assets/js/welcome.js:305
 msgid "Quick Duplicate Function"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:289
+#: src/admin/dashboard/assets/js/welcome.js:306
 msgid "Rapidly duplicate rows and columns to accelerate table creation and data entry workflows."
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:302
-msgid "Gutenberg-first Architecture"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:303
-msgid "No Short-code Complexity"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:304
-msgid "Lightweight & Optimized"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:305
-msgid "Export / Import Ready"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:306
-msgid "Fully responsive on all devices"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:310
-msgid "Full Block Support for Table"
-msgstr ""
-
-#: src/admin/dashboard/assets/js/welcome.js:311
+#: src/admin/dashboard/assets/js/welcome.js:327
+#: src/admin/dashboard/assets/js/welcome.js:460
 msgid "WooCommerce Product Table"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:312
+#: src/admin/dashboard/assets/js/welcome.js:328
+msgid "Show products in a table with price, stock, rating, quantity and add-to-cart."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:334
+#: src/admin/dashboard/assets/js/welcome.js:461
 msgid "Data Table"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:313
+#: src/admin/dashboard/assets/js/welcome.js:335
+msgid "Build tables from JSON, REST APIs and Google Sheets, with live updates and caching."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:341
+msgid "Post Table"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:342
+msgid "List posts, pages or any custom post type in a table, with query filters."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:348
+msgid "Calculations & Footer Summary"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:349
+msgid "Add totals, averages, counts and more in a summary row under your Data Table or Post Table."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:355
+msgid "Frontend Filters"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:356
+msgid "Let visitors filter Data Table and Post Table rows with dropdowns, checkboxes and number or date ranges, with live counts and shareable links."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:362
+msgid "Chart View"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:363
+msgid "Let visitors switch between the table and a chart: bar, line, pie, radar and more."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:369
+msgid "Image Lightbox"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:370
+msgid "Open table images in a full-screen lightbox in Table, Data Table and Post Table."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:376
+msgid "Cell Shortcode"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:377
+msgid "Copy the shortcode for any single cell and show that value anywhere on your site."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:383
+msgid "Google Sheets & PHP Array Sources"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:384
+msgid "Pull Data Table rows from a chosen Google Sheet tab, or pass a PHP array from your own code."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:390
+msgid "Insert & Delete Rows and Columns"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:391
+msgid "Add or remove rows and columns from the Table menu on any cell."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:397
+msgid "Move & Duplicate Rows and Columns"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:398
+msgid "Move rows and columns to any position, or duplicate a column in one click."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:404
+msgid "Responsive Column Visibility"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:405
+msgid "Show different columns on desktop, tablet and mobile in Data Table and Post Table."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:411
+msgid "Scroll Height & Mobile Freeze"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:412
+msgid "Set a scroll height, choose what stays frozen on mobile, and add shadows at frozen edges."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:418
+msgid "Table Shortcode"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:419
+msgid "Place any table in widgets, the classic editor or theme files with the [tableKit] shortcode."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:425
+msgid "Elementor Widget"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:426
+msgid "Add your TableKit tables to Elementor pages with a dedicated widget."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:432
+msgid "Tables Library"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:433
+msgid "Create, edit and reuse all your tables from one place in wp-admin."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:439
+msgid "Row Grouping"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:440
+msgid "Group related rows under a heading so long tables are easier to scan."
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:451
+msgid "Gutenberg-first Architecture"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:452
+msgid "No Short-code Complexity"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:453
+msgid "Lightweight & Optimized"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:454
+msgid "Export / Import Ready"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:455
+msgid "Fully responsive on all devices"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:459
+msgid "Full Block Support for Table"
+msgstr ""
+
+#: src/admin/dashboard/assets/js/welcome.js:462
 msgid "WordPress Post Table"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:314
+#: src/admin/dashboard/assets/js/welcome.js:463
 msgid "Query Filter for Post Table"
 msgstr ""
 
-#: src/admin/dashboard/assets/js/welcome.js:315
+#: src/admin/dashboard/assets/js/welcome.js:464
 msgid "Freeze Row & Column"
 msgstr ""
 
@@ -786,23 +933,35 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: src/admin/dashboard/components/Header.js:91
-msgid "View Changelog"
-msgstr ""
-
 #: src/admin/dashboard/components/Header.js:95
-msgid "Changelog"
+msgid "View Changelog (new updates)"
 msgstr ""
 
 #: src/admin/dashboard/components/Header.js:96
+msgid "View Changelog"
+msgstr ""
+
+#: src/admin/dashboard/components/Header.js:103
+msgid "What's new: see the latest updates"
+msgstr ""
+
+#: src/admin/dashboard/components/Header.js:104
+msgid "Changelog"
+msgstr ""
+
+#: src/admin/dashboard/components/Header.js:106
 msgid "Get Premium Features"
+msgstr ""
+
+#: src/admin/dashboard/context/provider.js:91
+msgid "Failed to load changelog."
 msgstr ""
 
 #: src/admin/dashboard/Dashboard.js:79
 msgid "Loading…"
 msgstr ""
 
-#: src/admin/dashboard/pages/Features.js:7
+#: src/admin/dashboard/pages/Features.js:6
 #: src/gkit-components/components/icon-picker/index.js:63
 #: src/global/template-library/hook/useCategoryQuery.js:42
 #: src/table-builder-components/components/placeholder/components/TableTemplatePicker.js:50

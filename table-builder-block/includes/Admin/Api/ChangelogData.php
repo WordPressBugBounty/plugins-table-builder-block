@@ -16,6 +16,12 @@ class ChangelogData {
 
 	private const ROUTE = 'changelog';
 
+	/**
+	 * User meta key holding the newest changelog version each user has seen,
+	 * per source: array{Free?:string,Pro?:string}. Drives the unread dot.
+	 */
+	private const SEEN_META = 'tablebuilder_changelog_seen';
+
 	private const SOURCES = array(
 		'Free' => array(
 			'file'  => TABLE_BUILDER_BLOCK_PLUGIN_DIR . 'readme.txt',
@@ -45,6 +51,58 @@ class ChangelogData {
 				'permission_callback' => fn() => current_user_can( 'manage_options' ),
 			)
 		);
+
+		register_rest_route(
+			'tablebuilder/v1',
+			self::ROUTE . '/seen',
+			array(
+				'methods'             => \WP_REST_Server::EDITABLE,
+				'callback'            => array( $this, 'mark_seen' ),
+				'permission_callback' => fn() => current_user_can( 'manage_options' ),
+				'args'                => array(
+					'seen' => array(
+						'type'     => 'object',
+						'required' => true,
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Returns the newest changelog version the current user has seen, per source.
+	 *
+	 * @return array{Free?:string,Pro?:string}
+	 */
+	public static function get_seen(): array {
+		$seen = get_user_meta( get_current_user_id(), self::SEEN_META, true );
+
+		return is_array( $seen ) ? $seen : array();
+	}
+
+	/**
+	 * REST callback: store the newest changelog version the current user has seen.
+	 *
+	 * @param \WP_REST_Request $request Request with a "seen" object, e.g. {"Free":"2.4.3","Pro":"1.3.2"}.
+	 * @return \WP_REST_Response The stored value.
+	 */
+	public function mark_seen( \WP_REST_Request $request ): \WP_REST_Response {
+		if ( ! wp_verify_nonce( $request->get_header( 'X-WP-Nonce' ), 'wp_rest' ) ) {
+			return new \WP_REST_Response( array(), 403 );
+		}
+
+		$input = (array) $request->get_param( 'seen' );
+		$seen  = self::get_seen();
+
+		foreach ( array( 'Free', 'Pro' ) as $type ) {
+			if ( isset( $input[ $type ] ) && is_string( $input[ $type ] ) ) {
+				$seen[ $type ] = substr( sanitize_text_field( $input[ $type ] ), 0, 32 );
+			}
+		}
+
+		update_user_meta( get_current_user_id(), self::SEEN_META, $seen );
+
+		return new \WP_REST_Response( $seen, 200 );
 	}
 
 	/**

@@ -30,7 +30,7 @@ class InlineTableScanner {
 	 * @return array<string,string> Options keyed by source post ID (as a string).
 	 */
 	public function get_inline_table_source_options(): array {
-		$inline_tables = $this->get_all_inline_block_tables();
+		$inline_tables = $this->get_readable_inline_block_tables();
 
 		if ( empty( $inline_tables ) ) {
 			return array();
@@ -53,6 +53,35 @@ class InlineTableScanner {
 		}
 
 		return $options;
+	}
+
+	/**
+	 * Same list as get_all_inline_block_tables(), without the source posts the
+	 * current user may not read (e.g. somebody else's private posts). Checked
+	 * after the cache, because the cached list is shared by all users.
+	 *
+	 * @return array Inline table block records, see get_all_inline_block_tables().
+	 */
+	public function get_readable_inline_block_tables(): array {
+		$tables   = $this->get_all_inline_block_tables();
+		$readable = array();
+
+		_prime_post_caches( array_unique( array_column( $tables, 'source_id' ) ), false, false );
+
+		foreach ( $tables as $table ) {
+			$source_id = (int) $table['source_id'];
+
+			if ( ! isset( $readable[ $source_id ] ) ) {
+				$readable[ $source_id ] = current_user_can( 'read_post', $source_id );
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$tables,
+				static fn( $table ) => $readable[ (int) $table['source_id'] ]
+			)
+		);
 	}
 
 	/**

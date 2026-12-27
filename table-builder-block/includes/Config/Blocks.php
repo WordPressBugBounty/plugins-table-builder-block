@@ -189,7 +189,7 @@ class Blocks {
 				}
 			}
 
-			if ( ! empty( $parsed_block['attrs']['blockClass'] ) ) {
+			if ( ! empty( $parsed_block['attrs']['blockClass'] ) && is_string( $parsed_block['attrs']['blockClass'] ) ) {
 				$block_processor->add_class( $parsed_block['attrs']['blockClass'] );
 			}
 

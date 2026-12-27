@@ -114,7 +114,7 @@ class SettingsData {
 	}
 
 	/**
-	 * REST callback: overwrite the "gutenkit_settings_list" option.
+	 * REST callback: save the SVG upload status in the "gutenkit_settings_list" option.
 	 *
 	 * @param \WP_REST_Request $request Request with a "settings" param.
 	 * @return array{status:string,settings?:mixed,message:string[]}
@@ -123,7 +123,14 @@ class SettingsData {
 		$req_data = $request->get_params();
 
 		if ( array_key_exists( 'settings', $req_data ) ) {
-			$data      = $req_data['settings'];
+			$data   = get_option( 'gutenkit_settings_list' );
+			$status = $req_data['settings']['unfiltered_upload']['status'] ?? null;
+
+			// GutenKit owns this option; the icon picker only changes the SVG upload status.
+			if ( isset( $data['unfiltered_upload']['status'] ) && in_array( $status, array( 'active', 'inactive' ), true ) ) {
+				$data['unfiltered_upload']['status'] = $status;
+			}
+
 			$array_get = update_option( 'gutenkit_settings_list', $data );
 
 			return array(

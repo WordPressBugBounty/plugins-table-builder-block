@@ -262,7 +262,7 @@ class Plugins
      */
     private function collect_activated_plugins()
     {
-        foreach (apply_filters('active_plugins', get_option('active_plugins')) as $plugin) {
+        foreach (apply_filters('active_plugins', get_option('active_plugins')) as $plugin) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing third-party hook.
             array_push($this->activated_plugins, $plugin);
         }
     }

@@ -233,7 +233,7 @@ class Notice
         }
         global $oxaim_lib_notice_list;
         if (!isset($oxaim_lib_notice_list[$this->notice_id])) {
-            $oxaim_lib_notice_list[$this->notice_id] = __FILE__;
+            $oxaim_lib_notice_list[$this->notice_id] = __FILE__; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Shared by all Wpmet plugins to avoid duplicate notices.
             // is transient expired?
             if (\false === $expired || empty($expired)) {
                 $this->generate_html();

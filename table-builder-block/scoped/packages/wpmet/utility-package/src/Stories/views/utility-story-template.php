@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 <style>
 	.utility-stories-str {
 		display: flex;
@@ -85,10 +90,10 @@
 <div class="utility-dashboard-widget-block">
 	<div class="utility-title-bar">
 		<?php
-		$plugin_links = apply_filters('wpmet/stories/plugin_links', []);
-		foreach ($plugin_links as $k => $link) {
+		$table_builder_plugin_links = apply_filters('wpmet/stories/plugin_links', []); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook shared by all Wpmet plugins.
+		foreach ($table_builder_plugin_links as $table_builder_key => $link) {
 			echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url($link[1]) . '"> ' . esc_html($link[0]) . '</a>';
-			if (isset($plugin_links[$k + 1])) {
+			if (isset($table_builder_plugin_links[$table_builder_key + 1])) {
 				echo '<div class="utility-bullet-wall"></div>';
 			}
 		}
@@ -97,34 +102,34 @@
 </div>
 
 <?php 
-foreach ( $this->stories as $story ) :
-	if ( $story['type'] === 'news' || $story['type'] === '' ) :
+foreach ( $this->stories as $table_builder_story ) :
+	if ( $table_builder_story['type'] === 'news' || $table_builder_story['type'] === '' ) :
 		?>
-		<div class="utility-stories-str <?php echo ( ( isset( $story['story_image'] ) && $story['story_image'] != '' ) ? 'with-image' : '' ); ?>">
-			<?php if ( isset( $story['story_image'] ) && $story['story_image'] != '' ) : ?>
+		<div class="utility-stories-str <?php echo ( ( isset( $table_builder_story['story_image'] ) && $table_builder_story['story_image'] != '' ) ? 'with-image' : '' ); ?>">
+			<?php if ( isset( $table_builder_story['story_image'] ) && $table_builder_story['story_image'] != '' ) : ?>
 				<div class="utility-stories-str-thumb">
-					<img src="<?php echo esc_url( $story['story_image'] ); ?>" />
+					<img src="<?php echo esc_url( $table_builder_story['story_image'] ); ?>" />
 				</div>
 			<?php endif; ?>
 
 			<div  class="utility-stories-str-desc">
 
-				<a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $story['story_link'] ); ?>">
-					<?php echo esc_html( $story['title'] ); ?>
+				<a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $table_builder_story['story_link'] ); ?>">
+					<?php echo esc_html( $table_builder_story['title'] ); ?>
 				</a>
 
-				<?php if ( isset( $story['description'] ) && $story['description'] != '' ) : ?>
-					<span><?php echo esc_html( $story['description'] ); ?>  </span>
+				<?php if ( isset( $table_builder_story['description'] ) && $table_builder_story['description'] != '' ) : ?>
+					<span><?php echo esc_html( $table_builder_story['description'] ); ?>  </span>
 				<?php endif; ?>
 				
 			</div>
 		</div>
 		<?php
-	elseif ( $story['type'] === 'banner' ) :
+	elseif ( $table_builder_story['type'] === 'banner' ) :
 		?>
 		<div class="utility-stories-str">
-			<a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $story['story_link'] ); ?>">
-				<img class="utility-banner" src="<?php echo isset( $story['story_image'] ) && $story['story_image'] != '' ? esc_url($story['story_image']) : '#'; ?>" />
+			<a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $table_builder_story['story_link'] ); ?>">
+				<img class="utility-banner" src="<?php echo isset( $table_builder_story['story_image'] ) && $table_builder_story['story_image'] != '' ? esc_url($table_builder_story['story_image']) : '#'; ?>" />
 			</a>
 		</div>
 		<?php
@@ -134,9 +139,9 @@ endforeach;
 
 <div class="utility-dashboard-widget-block">
 	<div class="utility-footer-bar">
-		<?php foreach ( $this->get_footer_links() as $footer_link ) : ?>
-			<a href="<?php echo esc_url( $footer_link['url'] ); ?>" target="_blank" rel="noopener noreferrer"<?php echo ( isset( $footer_link['style'] ) && $footer_link['style'] !== '' ) ? ' style="' . esc_attr( $footer_link['style'] ) . '"' : ''; ?>>
-				<?php echo esc_html( $footer_link['label'] ); ?>
+		<?php foreach ( $this->get_footer_links() as $table_builder_footer_link ) : ?>
+			<a href="<?php echo esc_url( $table_builder_footer_link['url'] ); ?>" target="_blank" rel="noopener noreferrer"<?php echo ( isset( $table_builder_footer_link['style'] ) && $table_builder_footer_link['style'] !== '' ) ? ' style="' . esc_attr( $table_builder_footer_link['style'] ) . '"' : ''; ?>>
+				<?php echo esc_html( $table_builder_footer_link['label'] ); ?>
 				<span aria-hidden="true" class="dashicons dashicons-external"></span>
 			</a>
 		<?php endforeach; ?>

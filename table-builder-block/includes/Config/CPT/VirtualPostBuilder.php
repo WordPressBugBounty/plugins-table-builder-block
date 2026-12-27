@@ -78,7 +78,7 @@ class VirtualPostBuilder {
 			return $posts;
 		}
 
-		$inline_tables = $this->scanner->get_all_inline_block_tables();
+		$inline_tables = $this->scanner->get_readable_inline_block_tables();
 
 		if ( empty( $inline_tables ) ) {
 			return $posts;
@@ -101,7 +101,7 @@ class VirtualPostBuilder {
 	 */
 	public function get_virtual_source_id_map(): array {
 		$map     = array();
-		$grouped = $this->group_inline_tables_by_source( $this->scanner->get_all_inline_block_tables() );
+		$grouped = $this->group_inline_tables_by_source( $this->scanner->get_readable_inline_block_tables() );
 
 		foreach ( array_values( $grouped ) as $index => $group ) {
 			$map[ self::VIRTUAL_ID_BASE - $index ] = (int) $group['source_id'];

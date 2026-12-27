@@ -7,6 +7,7 @@
 
 namespace TableBuilder\Shortcode;
 
+use TableBuilder\Config\CPT\TableCPT;
 use TableBuilder\Hooks\AssetGenerator;
 use TableBuilder\Shortcode\ShortcodeUtils;
 use TableBuilder\Render\BlockRenderer;
@@ -29,6 +30,14 @@ class Shortcode {
 	 */
 	private static bool $assets_enqueued = false;
 
+	/**
+	 * IDs of the posts whose full content is being rendered right now, as array keys.
+	 * Stops a post that embeds itself (directly or through another post) from looping forever.
+	 *
+	 * @var array<int,bool>
+	 */
+	private static array $rendering_posts = array();
+
 	// Default shortcode attribute values.
 	private const DEFAULT_ATTS = array(
 		'id'         => '',
@@ -37,6 +46,9 @@ class Shortcode {
 		'class'      => '',
 		'attrs_json' => '{}',
 	);
+
+	// Most header/footer cells generated for a table that has none stored.
+	private const MAX_PLACEHOLDER_CELLS = 500;
 
 	// Default block attribute values.
 	private const DEFAULT_BLOCK_ATTRS = array(
@@ -149,6 +161,11 @@ class Shortcode {
 		if ( ! $post || empty( $post->post_content ) || ! $this->can_view_post( $post ) ) {
 			return '';
 		}
+
+		if ( isset( self::$rendering_posts[ $post_id ] ) ) {
+			return '';
+		}
+
 		$this->block_enqueue_assets();
 		$css   = $this->collect_blocks_css_from_content( $post->post_content );
 		$style = $css ? '<style id="tbk-shortcode-' . absint( $post->ID ) . '">' . $css . '</style>' : '';
@@ -157,10 +174,15 @@ class Shortcode {
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- required so the "the_content" filter (and any callback that reads $GLOBALS['post']/get_post()) sees the correct post context; restored immediately below via wp_reset_postdata()/the original value.
 		$GLOBALS['post'] = $post; // Ensure filters use the shortcode post context.
 		setup_postdata( $post );
-		$content = (string) apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "the_content" is a WordPress core filter, not a hook defined by this plugin.
-		wp_reset_postdata();
-		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restoring the previous global post value, not overriding it.
-		$GLOBALS['post'] = $previous_post;
+		self::$rendering_posts[ $post_id ] = true;
+		try {
+			$content = (string) apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "the_content" is a WordPress core filter, not a hook defined by this plugin.
+		} finally {
+			unset( self::$rendering_posts[ $post_id ] );
+			wp_reset_postdata();
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restoring the previous global post value, not overriding it.
+			$GLOBALS['post'] = $previous_post;
+		}
 
 		return $style . $content . ShortcodeUtils::get_elementor_init_script();
 	}
@@ -238,7 +260,7 @@ class Shortcode {
 		// Override stored attributes with any inline JSON overrides.
 		$json_overrides = ShortcodeUtils::decode_json( $atts['attrs_json'] );
 		if ( $json_overrides ) {
-			$attrs = array_replace_recursive( $attrs, $json_overrides );
+			$attrs = $this->normalize_attrs( array_replace_recursive( $attrs, $json_overrides ) );
 		}
 
 		// Ensure a stable unique block ID.
@@ -258,6 +280,45 @@ class Shortcode {
 	}
 
 	/**
+	 * Brings attributes changed by `attrs_json` back to the types the renderer expects,
+	 * so a wrong value is ignored instead of breaking the page.
+	 *
+	 * @param array $attrs Block attributes after the overrides were applied.
+	 * @return array Attributes with the expected types.
+	 */
+	private function normalize_attrs( array $attrs ): array {
+		foreach ( array( 'headers', 'footers' ) as $key ) {
+			if ( ! isset( $attrs[ $key ] ) ) {
+				continue;
+			}
+
+			$cells = is_array( $attrs[ $key ] ) ? array_values( $attrs[ $key ] ) : array();
+
+			foreach ( $cells as $index => $cell ) {
+				$cell            = is_array( $cell ) ? $cell : array();
+				$cell['title']   = is_scalar( $cell['title'] ?? null ) ? (string) $cell['title'] : '';
+				$cells[ $index ] = $cell;
+			}
+
+			$attrs[ $key ] = $cells;
+		}
+
+		foreach ( array( 'blockID', 'blockClass', 'caption' ) as $key ) {
+			if ( isset( $attrs[ $key ] ) ) {
+				$attrs[ $key ] = is_scalar( $attrs[ $key ] ) ? (string) $attrs[ $key ] : '';
+			}
+		}
+
+		foreach ( array( 'columnWidths', 'rowHeights', 'tableConditionalFormat', 'mergeTableCell', 'freezeSettings' ) as $key ) {
+			if ( isset( $attrs[ $key ] ) && ! is_array( $attrs[ $key ] ) ) {
+				unset( $attrs[ $key ] );
+			}
+		}
+
+		return $attrs;
+	}
+
+	/**
 	 * Merges in default block attribute values, and generates placeholder header/footer
 	 * cells when a table has headers/footers enabled but no cell data yet.
 	 *
@@ -268,11 +329,13 @@ class Shortcode {
 	private function apply_block_defaults( array $attrs, array $rows ): array {
 		$attrs = array_replace_recursive( self::DEFAULT_BLOCK_ATTRS, $attrs );
 
-		$col_count = (int) $attrs['columnCount'];
+		$col_count = is_numeric( $attrs['columnCount'] ) ? max( 0, (int) $attrs['columnCount'] ) : 0;
 
 		if ( ! $col_count && $rows ) {
 			$col_count = $this->detect_column_count( $rows );
 		}
+
+		$col_count = min( $col_count, self::MAX_PLACEHOLDER_CELLS );
 
 		if ( $attrs['hasHeader'] && empty( $attrs['headers'] ) && $col_count ) {
 			$attrs['headers'] = $this->generate_placeholder_cells( $col_count, 'Header' );
@@ -401,15 +464,26 @@ class Shortcode {
 	/**
 	 * Whether the current request is allowed to see a post's content.
 	 * Prevents the [tableKit] shortcode from being used to pull table
-	 * content out of private/draft/pending posts the viewer can't read.
+	 * content out of private/draft/pending posts the viewer can't read,
+	 * out of revisions (which carry neither the status nor the password of the
+	 * post they belong to), or out of post types that are internal to the site.
 	 *
 	 * @param \WP_Post $post Post to check.
-	 * @return bool True if the post is published (and not password protected), or the viewer has "read_post" capability on it.
+	 * @return bool True if the post is public (and not password protected), or the viewer is allowed to read it.
 	 */
 	public static function can_view_post( \WP_Post $post ): bool {
+		// Old content of a post is only for people who can edit that post.
+		if ( 'revision' === $post->post_type ) {
+			return current_user_can( 'edit_post', $post->post_parent );
+		}
+
 		// A password protected post is not public until the visitor has entered the password.
 		if ( post_password_required( $post ) ) {
 			return false;
+		}
+
+		if ( ! self::is_embeddable_post_type( $post->post_type ) ) {
+			return current_user_can( 'edit_post', $post->ID );
 		}
 
 		if ( 'publish' === $post->post_status ) {
@@ -417,6 +491,32 @@ class Shortcode {
 		}
 
 		return current_user_can( 'read_post', $post->ID );
+	}
+
+	/**
+	 * Whether published posts of a post type may be shown to anyone through the shortcode.
+	 *
+	 * Covers the Tables post type, every type with public pages, and every type that uses the
+	 * block editor (show_in_rest). The last group includes synced patterns and templates, whose
+	 * tables are offered with a shortcode on the Tables screen (see InlineTableScanner).
+	 *
+	 * @param string $post_type Post type name.
+	 * @return bool
+	 */
+	private static function is_embeddable_post_type( string $post_type ): bool {
+		$object     = get_post_type_object( $post_type );
+		$embeddable = TableCPT::POST_TYPE === $post_type
+			|| ( $object && ( is_post_type_viewable( $object ) || ! empty( $object->show_in_rest ) ) );
+
+		/**
+		 * Filters whether published posts of a post type may be shown to anyone through [tableKit].
+		 *
+		 * @since 2.4.4
+		 *
+		 * @param bool   $embeddable Whether the post type can be embedded.
+		 * @param string $post_type  Post type name.
+		 */
+		return (bool) apply_filters( 'tablekit_shortcode_embeddable_post_type', $embeddable, $post_type );
 	}
 
 	/**
@@ -440,6 +540,7 @@ class Shortcode {
 					 FROM   {$wpdb->posts}
 					 WHERE  post_content LIKE %s
 					 AND    post_status NOT IN ('trash', 'auto-draft')
+					 AND    post_type <> 'revision'
 					 LIMIT  10",
 					'%' . $wpdb->esc_like( $block_id ) . '%'
 				)

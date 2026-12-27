@@ -19,6 +19,11 @@ class RestApi {
 	use \TableBuilder\Traits\Singleton;
 
 	/**
+	 * Plugins that template library patterns can ask for.
+	 */
+	private const REQUIRED_PLUGINS = array( 'gutenkit-blocks-addon', 'gutenkit-blocks-addon-pro' );
+
+	/**
 	 * Hooks route registration and plugin-cache invalidation into WordPress.
 	 */
 	public function __construct() {
@@ -95,7 +100,26 @@ class RestApi {
 	}
 
 	/**
+	 * Narrows a list of plugin slugs to the ones the current user may know about.
+	 *
+	 * Which plugins a site runs is only for users who manage plugins, as in core. Everyone else
+	 * who can use the editor gets the plugins the template library needs, so importing a pattern
+	 * keeps working for them.
+	 *
+	 * @param string[] $slugs Plugin slugs.
+	 * @return string[] Slugs the current user may see.
+	 */
+	private static function filter_visible_plugins( array $slugs ): array {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			return array_values( $slugs );
+		}
+
+		return array_values( array_intersect( $slugs, self::REQUIRED_PLUGINS ) );
+	}
+
+	/**
 	 * REST callback: report install/active status for a list of plugin slugs.
+	 * Slugs the current user may not know about are left out of the response.
 	 *
 	 * @param \WP_REST_Request $request Request with a JSON "plugins" array param.
 	 * @return \WP_REST_Response Status per slug: installed/active/state/plugin_file.
@@ -121,12 +145,9 @@ class RestApi {
 
 		$all_plugins = get_plugins();
 		$status      = array();
+		$plugins     = self::filter_visible_plugins( array_filter( array_map( 'sanitize_text_field', (array) $plugins ) ) );
 
 		foreach ( $plugins as $slug ) {
-			$slug = sanitize_text_field( $slug );
-			if ( empty( $slug ) ) {
-				continue;
-			}
 
 			$plugin_file = null;
 			foreach ( $all_plugins as $plugin_path => $plugin_data ) {
@@ -363,7 +384,7 @@ class RestApi {
 			// Update dynamic nonces.
 			$cached_data['restNonce'] = wp_create_nonce( 'wp_rest' );
 			$cached_data['ajaxNonce'] = wp_create_nonce( 'tablekit_activate_nonce' );
-			return $cached_data;
+			return self::limit_plugin_lists( $cached_data );
 		}
 
 		if ( ! function_exists( 'get_plugins' ) || ! function_exists( 'is_plugin_active' ) ) {
@@ -389,11 +410,26 @@ class RestApi {
 			'ajaxNonce'        => wp_create_nonce( 'tablekit_activate_nonce' ),
 			'activePlugins'    => array_unique( $active_plugins ),
 			'installedPlugins' => array_unique( $installed_plugins ),
-			'requiredPlugins'  => array( 'gutenkit-blocks-addon', 'gutenkit-blocks-addon-pro' ),
+			'requiredPlugins'  => self::REQUIRED_PLUGINS,
 		);
 
 		// Cache for 12 hours.
 		set_transient( 'tablekit_plugin_data', $data, 12 * HOUR_IN_SECONDS );
+
+		return self::limit_plugin_lists( $data );
+	}
+
+	/**
+	 * Applies filter_visible_plugins() to the plugin lists of the localized data. Done after the
+	 * cache, because the cached data is shared by all users.
+	 *
+	 * @param array $data Full localized data.
+	 * @return array Data for the current user.
+	 */
+	private static function limit_plugin_lists( array $data ): array {
+		foreach ( array( 'activePlugins', 'installedPlugins' ) as $key ) {
+			$data[ $key ] = self::filter_visible_plugins( (array) ( $data[ $key ] ?? array() ) );
+		}
 
 		return $data;
 	}

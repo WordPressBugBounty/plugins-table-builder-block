@@ -230,7 +230,7 @@ class Stories
      */
     public function get_footer_links()
     {
-        return apply_filters('wpmet/stories/footer_links', array(array('url' => 'https://wpmet.com/support-ticket', 'label' => __('Need Help?', 'table-builder-block'), 'style' => ''), array('url' => 'https://wpmet.com/blog/', 'label' => __('Blog', 'table-builder-block'), 'style' => ''), array('url' => 'https://wpmet.com/fb-group', 'label' => __('Facebook Community', 'table-builder-block'), 'style' => 'color: #27ae60;')));
+        return apply_filters('wpmet/stories/footer_links', array(array('url' => 'https://wpmet.com/support-ticket', 'label' => __('Need Help?', 'table-builder-block'), 'style' => ''), array('url' => 'https://wpmet.com/blog/', 'label' => __('Blog', 'table-builder-block'), 'style' => ''), array('url' => 'https://wpmet.com/fb-group', 'label' => __('Facebook Community', 'table-builder-block'), 'style' => 'color: #27ae60;'))); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook shared by all Wpmet plugins.
     }
     /**
      * Crosscheck if Story library will be shown at current WP admin page or not

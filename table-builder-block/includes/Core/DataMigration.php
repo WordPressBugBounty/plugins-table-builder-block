@@ -115,7 +115,8 @@ class DataMigration {
 				wp_update_post(
 					array(
 						'ID'           => $post->ID,
-						'post_content' => $updated_content,
+						// wp_update_post() unslashes its input; without this the "\u003c" style escapes in block attributes lose their backslash.
+						'post_content' => wp_slash( $updated_content ),
 					)
 				);
 			}

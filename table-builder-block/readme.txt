@@ -2,9 +2,9 @@
 Contributors: Roxnor, Ataurr, aion11
 Tags: table, table builder block, post table, woocommerce product table, data table, pricing table,
 Requires at least: 6.1
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -238,6 +238,15 @@ Yes. Every TableKit table supports export to CSV, Excel, and PDF with a single c
 
 
 == Changelog ==
+= TableKit 2.4.4 (2026-12-27) =
+* Added: New feature cards and an unread changelog dot on the dashboard.
+* Improved: Security and permission checks.
+* Improved: Compatibility with WordPress 7.2.
+* Improved: Sharper icons on the Our Plugins page.
+* Fixed: Page crash caused by some [tableKit] shortcodes.
+* Fixed: Some numeric labels, such as font weights, lost their translation.
+* Fixed: Wrong MetForm and EmailKit links on the Our Plugins page.
+
 = TableKit 2.4.3 (2026-12-02) =
 * Fixed: Translation support for previously untranslated text.
 

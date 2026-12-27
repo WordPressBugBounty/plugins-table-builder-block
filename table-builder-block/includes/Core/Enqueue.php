@@ -107,13 +107,15 @@ class Enqueue {
 					'tablebuilder-admin-dashboard',
 					'tableBuilder',
 					array(
-						'plugin_url'   => TABLE_BUILDER_BLOCK_PLUGIN_URL,
-						'screen'       => $hook,
-						'adminUrl'     => esc_url( admin_url( '/' ) ),
-						'pluginStatus' => $this->get_onboard_plugin_status(),
-						'has_pro'      => defined( 'TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION' ),
-						'version'      => TABLE_BUILDER_BLOCK_PLUGIN_VERSION,
-						'pro_version'  => defined( 'TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION' ) ? TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION : '1.0.0',
+						'plugin_url'    => TABLE_BUILDER_BLOCK_PLUGIN_URL,
+						'screen'        => $hook,
+						'adminUrl'      => esc_url( admin_url( '/' ) ),
+						'pluginStatus'  => $this->get_onboard_plugin_status(),
+						'has_pro'       => defined( 'TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION' ),
+						'version'       => TABLE_BUILDER_BLOCK_PLUGIN_VERSION,
+						'pro_version'   => defined( 'TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION' ) ? TABLE_BUILDER_BLOCK_PRO_PLUGIN_VERSION : '1.0.0',
+						// (object) so an empty value reaches JS as {} rather than [].
+						'changelogSeen' => (object) \TableBuilder\Admin\Api\ChangelogData::get_seen(),
 					)
 				);
 			}

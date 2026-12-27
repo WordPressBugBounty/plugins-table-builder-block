@@ -17,7 +17,7 @@ if (!class_exists('TableBuilderScopedDeps\Wpmet\UtilityPackage\Emailkit\Emailkit
          */
         public function __construct()
         {
-            do_action('edit_with_emailkit_loaded');
+            do_action('edit_with_emailkit_loaded'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Public hook shared by all Wpmet plugins.
             add_action('wp_ajax_emailkit_get_builder_url', [$this, 'emailkit_get_builder_url']);
             if (!function_exists('is_plugin_active')) {
                 // Include necessary WordPress files
@@ -144,7 +144,7 @@ if (!class_exists('TableBuilderScopedDeps\Wpmet\UtilityPackage\Emailkit\Emailkit
          */
         public function collect_activated_plugins()
         {
-            foreach (apply_filters('active_plugins', get_option('active_plugins')) as $plugin) {
+            foreach (apply_filters('active_plugins', get_option('active_plugins')) as $plugin) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Existing third-party hook.
                 array_push($this->activated_plugins, $plugin);
             }
         }
@@ -242,7 +242,7 @@ if (!class_exists('TableBuilderScopedDeps\Wpmet\UtilityPackage\Emailkit\Emailkit
          */
         private function get_emailkit_post_id($wc_template_type)
         {
-            $args = array('post_type' => 'emailkit', 'posts_per_page' => -1, 'meta_query' => array(
+            $args = array('post_type' => 'emailkit', 'posts_per_page' => -1, 'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin only, on the small emailkit post type.
                 'relation' => 'AND',
                 // Use AND relation for matching both conditions
                 array('key' => 'emailkit_template_type', 'value' => $wc_template_type),

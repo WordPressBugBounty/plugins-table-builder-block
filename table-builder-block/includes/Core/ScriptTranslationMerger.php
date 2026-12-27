@@ -197,7 +197,8 @@ final class ScriptTranslationMerger {
 
 		foreach ( $files as $file ) {
 			list($file_messages, $file_meta) = $this->read_jed_file( $file );
-			$messages                        = array_merge( $messages, $file_messages );
+			// Not array_merge(): it renumbers numeric keys, which loses strings like "100" (font weights).
+			$messages                        = array_replace( $messages, $file_messages );
 			$meta                            = $meta ?? $file_meta;
 		}
 
